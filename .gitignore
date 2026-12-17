@@ -1,0 +1,16 @@
+# Segreti e dati: non vanno MAI su GitHub
+.env
+data/
+*.db
+*.log
+
+# File generati da Python e dai test
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Cartelle create dall'host (Wispbyte) nella cartella del bot
+.local/
+.cache/
+.librerie/
+.studio808-versione

@@ -1,0 +1,122 @@
+STUDIO 808 BOT - COME SI AVVIA
+==============================
+
+LA PRIMA VOLTA (circa 10 minuti)
+
+1. Estrai lo ZIP
+   Clic destro sul file ZIP > "Estrai tutto...". Poi apri la cartella estratta.
+
+2. Installa Python (una volta sola)
+   - Vai su https://www.python.org/downloads/ e premi il pulsante Download.
+   - Apri il file scaricato, SPUNTA "Add python.exe to PATH" e premi "Install Now".
+
+3. Crea il bot su Discord
+   - Vai su https://discord.com/developers/applications ed entra col tuo account.
+   - Premi "New Application", scrivi un nome (es. Studio 808 Bot), accetta e crea.
+   - Nel menu a sinistra apri "Bot".
+   - Spegni l'interruttore "Public Bot" (cosi' nessun altro puo' aggiungerlo).
+   - Premi "Reset Token" e copia il token (la riga lunga che compare).
+   - Non attivare nient'altro: non servono altri permessi.
+   ATTENZIONE: il token e' la password del bot. Non mostrarlo a nessuno e fai
+   questo passaggio quando NON stai condividendo lo schermo.
+
+4. Fai doppio clic su avvia.bat
+   - Se Windows mostra un avviso blu: "Ulteriori informazioni" > "Esegui comunque".
+   - La prima volta chiede il token: incollalo (non vedrai niente mentre incolli,
+     e' normale) e premi Invio. Lo ricorda, non te lo chiede piu'.
+   - Il bot scrive un link: aprilo nel browser, scegli il tuo server e premi
+     "Autorizza". Il link resta anche nel file data\link-invito.txt.
+
+5. Su Discord scrivi / nel canale dei comandi e prova /aiuto.
+   Poi /bot-controllo (solo staff): controlla che il bot veda i canali giusti.
+
+OGNI VOLTA CHE VUOI IL BOT ONLINE
+   Doppio clic su avvia.bat e lascia la finestra aperta.
+   Finestra chiusa (o PC spento) = bot spento. Alla riaccensione riprende da solo:
+   se una sfida e' scaduta mentre era spento, chiude la sfida appena riparte.
+
+I COMANDI
+   Sfida della settimana
+   /sfida partecipa      manda il tuo beat nella sfida della settimana
+   /sfida stato          tema e scadenza della sfida in corso
+   /sfida classifica     chi ha vinto piu' sfide
+
+   Strumenti da producer
+   /bpm                  tempi di delay e riverbero in millisecondi
+   /tonalita             scala, accordi e tonalita' compatibili
+   /accordi              progressioni di accordi per trap, hip hop o pop
+   /808                  a che frequenza (Hz) suona la tua 808 e se e' nel punto giusto
+   /loudness             volume (LUFS) giusto per Spotify, YouTube, Apple Music...
+   /split                divide in modo preciso i guadagni di un brano (anche 33,33%)
+   /idea                 uno spunto casuale per un beat
+   /nome-artista         idee per il nome d'arte, con il pulsante "Altri nomi"
+
+   Community
+   /presentati           scheda di presentazione nel canale giusto
+   /profilo              il tuo profilo: modifica, vedi (anche di un altro), elimina
+   /uscita               annuncia una tua nuova uscita
+   /cerco                cerca cantante, producer, strumentista o mix/mastering
+   /feedback             posta un beat, un brano o una voce e chiedi un parere (con i voti a pulsante)
+   /eventi               i prossimi eventi del server
+   /quiz gioca           quiz musicale a pulsanti (30 secondi)
+   /quiz classifica      chi ha risposto meglio
+   /aiuto                elenco dei comandi
+
+   Beat in vendita
+   /vendita              scheda per un beat in vendita (titolo, BPM, tonalita', prezzo, link)
+   /licenze              le licenze dei beat spiegate in modo semplice
+
+   Solo staff:
+   /sfida-gestione avvia     lancia una nuova sfida (tema, giorni, premio...)
+   /sfida-gestione chiudi    chiude subito la sfida e annuncia il vincitore
+   /sfida-gestione annulla   annulla la sfida in corso
+   /domanda-gestione imposta    sceglie canale e ora della "domanda del giorno"
+   /domanda-gestione stato      mostra come e' impostata
+   /domanda-gestione spegni     la ferma
+   /domanda-gestione invia-ora  ne pubblica una subito
+   /uscite-gestione imposta     accende le nuove uscite dal mondo (canale, ogni quante ore, massimo al giorno)
+   /uscite-gestione stato       mostra come stanno andando
+   /uscite-gestione controlla-ora   controlla le novita' subito e pubblica le uscite nuove
+   /uscite-gestione generi      sceglie i generi da seguire (hip-hop/rap, pop, R&B, elettronica)
+   /uscite-gestione spegni      le ferma
+   /instagram                annuncia un nuovo post o reel di Instagram nel canale dei nuovi post
+   /bot-controllo            controlla canali e permessi del bot
+
+CANALI USATI DAL BOT
+   /feedback: scegli il tipo (beat, produzione, voce) e il bot scrive nel canale con
+   "feedback-beat", "feedback-producer" o "feedback-voce" nel nome. Se hai un solo
+   canale chiamato "feedback", vanno tutti li'. Se non c'e', il post va nel canale
+   dove scrivi il comando.
+   /vendita: scrive nel canale (o nel forum) con "vendita", "beat-store" o "beatstore"
+   nel nome. Nel forum mette da solo le etichette Lease / Esclusiva / Gratis / Stems
+   in base a quello che scrivi nel prezzo. Se non c'e', il post va dove scrivi il comando.
+   Domanda del giorno: va nel canale scelto con /domanda-gestione imposta
+   (di solito alle 18:00, ora italiana).
+   Uscite dal mondo: dopo /uscite-gestione imposta il bot controlla Deezer (gratis, senza
+   chiavi) ogni 3 ore e scrive nel canale scelto, di solito "nuove-uscite", le novita' di
+   hip-hop, pop, R&B ed elettronica: mai la stessa due volte, al massimo 6 al giorno e solo
+   tra le 8 e le 23 (ora italiana). Le uscite dei membri (/uscita) arrivano nello stesso canale.
+   Deezer sceglie le novita' in base al paese da cui arriva la richiesta: se dal server del bot
+   risponde ma senza niente, il bot prova l'elenco di tutti i generi e poi le classifiche album
+   di Apple Music (anche queste gratis e senza chiavi), tenendo solo gli album usciti negli ultimi
+   14 giorni dei generi scelti. Quando un controllo non pubblica niente, /uscite-gestione imposta,
+   controlla-ora e stato spiegano cosa ha trovato ogni fonte (e in che paese Deezer vede il server).
+   /instagram: incolla il link di un post o di un reel (Condividi > Copia link) e, se vuoi, una riga
+   di testo: il bot lo annuncia nel canale con "nuovi-post" nel nome con una scheda e il pulsante
+   "Guarda su Instagram", senza avvisare nessuno con @. Nel canale il ruolo del bot deve avere
+   Invia messaggi, Incorpora link, Aggiungi reazioni e Leggi la cronologia (/bot-controllo lo controlla).
+   /quiz gioca: la domanda esce nel canale dove scrivi il comando (conviene un canale
+   dedicato, per esempio "quiz-musicale").
+
+COSE DA SAPERE
+   - I comandi dello staff li vede chi ha il permesso di gestire i messaggi
+     (di solito i moderatori). Se un moderatore non li vede, un admin puo'
+     abilitarlo da Impostazioni del server > Integrazioni > il bot.
+   - Il file .env contiene il token: non condividerlo e non mandare questa
+     cartella a nessuno senza prima cancellare .env.
+   - Se il token si rovina o lo mostri per sbaglio: nel sito per sviluppatori
+     premi di nuovo "Reset Token", poi cancella il file .env e rifai avvia.bat.
+   - I dati (sfide, vincitori, profili, punteggi del quiz) stanno nella cartella data. Il registro degli
+     errori e' data\bot.log.
+   - I nomi dei canali usati dal bot (beat-battle, presentazioni, nuove-uscite,
+     cerco-...) si cambiano in studio808\config.py.
