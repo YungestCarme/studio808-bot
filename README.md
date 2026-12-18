@@ -6,7 +6,7 @@ Scritto in Python con [discord.py](https://discordpy.readthedocs.io/).
 ## Cosa fa
 
 Comandi per la community (sfida settimanale, quiz musicale, domanda del giorno, uscite musicali dal mondo,
-presentazioni, feedback, beat in vendita, annuncio dei nuovi post di Instagram) e strumenti da producer
+presentazioni, feedback, beat in vendita, beat della settimana, annuncio dei nuovi post di Instagram) e strumenti da producer
 (BPM, tonalità, accordi, frequenza delle 808, loudness e altri).
 L'elenco completo è in [`LEGGIMI.txt`](LEGGIMI.txt) e, nel server, con `/aiuto`.
 

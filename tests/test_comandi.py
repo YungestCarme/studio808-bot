@@ -35,7 +35,7 @@ def test_ci_sono_tutti_i_comandi(comandi):
         "sfida", "sfida-gestione", "tonalita", "uscita",
         "808", "accordi", "loudness", "split",
         "feedback", "profilo", "eventi", "domanda-gestione",
-        "vendita", "licenze", "nome-artista", "quiz", "uscite-gestione", "instagram",
+        "vendita", "licenze", "nome-artista", "quiz", "uscite-gestione", "instagram", "beat-settimana",
     }
     assert len(comandi) <= 100  # il limite di Discord per i comandi del bot
     sotto = lambda nome: {o["name"] for o in comandi[nome]["options"]}
@@ -45,6 +45,7 @@ def test_ci_sono_tutti_i_comandi(comandi):
     assert sotto("domanda-gestione") == {"imposta", "stato", "spegni", "invia-ora"}
     assert sotto("quiz") == {"gioca", "classifica"}
     assert sotto("uscite-gestione") == {"imposta", "stato", "spegni", "controlla-ora", "generi"}
+    assert sotto("beat-settimana") == {"stato", "accendi", "spegni", "pubblica-ora"}
 
 
 def _controlla(d, percorso):
@@ -71,6 +72,7 @@ def test_i_comandi_dello_staff_sono_nascosti_ai_membri(comandi):
     assert int(comandi["domanda-gestione"]["default_member_permissions"]) == manage_messages
     assert int(comandi["uscite-gestione"]["default_member_permissions"]) == manage_messages
     assert int(comandi["instagram"]["default_member_permissions"]) == manage_messages
+    assert int(comandi["beat-settimana"]["default_member_permissions"]) == manage_messages
     for pubblico in (
         "sfida", "bpm", "tonalita", "idea", "presentati", "uscita", "cerco", "aiuto",
         "808", "accordi", "loudness", "split", "feedback", "profilo", "eventi", "vendita", "licenze", "nome-artista", "quiz",
@@ -129,7 +131,7 @@ def test_nessun_comando_supera_il_limite_di_caratteri_di_discord(comandi):
 
 
 def test_le_estensioni_esistono():
-    assert len(ESTENSIONI) == 11 and len(set(ESTENSIONI)) == 11
+    assert len(ESTENSIONI) == 12 and len(set(ESTENSIONI)) == 12
 
 
 def test_parametri_dei_nuovi_comandi(comandi):
@@ -230,3 +232,5 @@ def test_embed_aiuto_e_controllo():
     assert "domanda-gestione" not in testo_base and "/domanda-gestione imposta" in testo_staff
     assert "uscite-gestione" not in testo_base and "/uscite-gestione imposta" in testo_staff
     assert "/instagram" not in testo_base and "/instagram" in testo_staff
+    assert "/beat-settimana" not in testo_base and "/beat-settimana stato" in testo_staff
+    assert "beat della settimana" in testo_base and "beat-showcase" in testo_base

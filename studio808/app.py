@@ -29,6 +29,7 @@ ESTENSIONI = (
     "studio808.cogs.quiz",
     "studio808.cogs.uscite",
     "studio808.cogs.social",
+    "studio808.cogs.beat_settimana",
     "studio808.cogs.gestione",
 )
 

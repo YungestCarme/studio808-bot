@@ -80,6 +80,10 @@ I COMANDI
    /uscite-gestione generi      sceglie i generi da seguire (hip-hop/rap, pop, R&B, elettronica)
    /uscite-gestione spegni      le ferma
    /instagram                annuncia un nuovo post o reel di Instagram nel canale dei nuovi post
+   /beat-settimana stato        mostra come e' impostato il beat della settimana
+   /beat-settimana accendi      lo accende (di base e' gia' acceso)
+   /beat-settimana spegni       lo ferma
+   /beat-settimana pubblica-ora mette subito in evidenza il beat piu' votato degli ultimi 7 giorni
    /bot-controllo            controlla canali e permessi del bot
 
 CANALI USATI DAL BOT
@@ -105,6 +109,14 @@ CANALI USATI DAL BOT
    di testo: il bot lo annuncia nel canale con "nuovi-post" nel nome con una scheda e il pulsante
    "Guarda su Instagram", senza avvisare nessuno con @. Nel canale il ruolo del bot deve avere
    Invia messaggi, Incorpora link, Aggiungi reazioni e Leggi la cronologia (/bot-controllo lo controlla).
+   Beat della settimana: ogni domenica alle 19:00 (ora italiana) il bot guarda i beat postati negli
+   ultimi 7 giorni nel canale con "beat-showcase" nel nome e risponde a quello piu' apprezzato, con un
+   messaggio di complimenti. Servono almeno 2 voti: contano le reazioni fuoco, cuore e 100 di persone
+   diverse (il voto dell'autore e quelli dei bot non contano; un beat gia' premiato non vince di nuovo).
+   Avvisa solo l'autore del beat, mai @everyone. Il bot non legge il contenuto dei messaggi, solo le
+   reazioni: conviene usare il canale solo per i beat. Si ferma con /beat-settimana spegni. Nel canale
+   il ruolo del bot deve avere Invia messaggi, Incorpora link e Leggi la cronologia (/bot-controllo
+   lo controlla).
    /quiz gioca: la domanda esce nel canale dove scrivi il comando (conviene un canale
    dedicato, per esempio "quiz-musicale").
 

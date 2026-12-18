@@ -25,6 +25,7 @@ PERMESSI_PER_CANALE = {
     "presentazioni": _BASE,
     "nuove-uscite": _BASE,
     "social-post": _BASE,
+    "beat-showcase": _BASE,
     "cerco-cantante": _CERCO,
     "cerco-producer": _CERCO,
     "cerco-strumentista": _CERCO,

@@ -122,7 +122,9 @@ def costruisci_aiuto(staff: bool, canale_comandi=None) -> discord.Embed:
             "`/feedback` posta un beat, un brano o una voce e chiedi un parere (va nel canale giusto)\n"
             "`/eventi` i prossimi eventi del server\n"
             "`/quiz gioca` una domanda di musica, `/quiz classifica` chi ne sa di più\n"
-            "Ogni giorno, nel canale scelto dallo staff, c'è anche la **domanda del giorno**"
+            "Ogni giorno, nel canale scelto dallo staff, c'è anche la **domanda del giorno**\n"
+            "Ogni domenica sera il bot premia il **beat della settimana**: il più apprezzato di beat-showcase "
+            "(metti 🔥 ai beat che ti piacciono)"
         ),
         inline=False,
     )
@@ -147,6 +149,7 @@ def costruisci_aiuto(staff: bool, canale_comandi=None) -> discord.Embed:
                 "`/uscite-gestione imposta` accende le nuove uscite dal mondo, scritte da sole nel canale\n"
                 "`/uscite-gestione stato`, `controlla-ora`, `generi`, `spegni`\n"
                 "`/instagram` annuncia un nuovo post di Instagram nel canale dei nuovi post\n"
+                "`/beat-settimana stato`, `accendi`, `spegni`, `pubblica-ora` il beat della settimana\n"
                 "`/bot-controllo` controlla canali e permessi del bot"
             ),
             inline=False,

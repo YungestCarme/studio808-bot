@@ -1,6 +1,7 @@
 """Finti oggetti Discord per provare il bot senza collegarsi a Discord."""
 
 import itertools
+from datetime import datetime, timezone
 from types import SimpleNamespace
 
 import discord
@@ -48,6 +49,10 @@ class FakeReaction:
         self.emoji = emoji
         self._utenti = list(utenti)
 
+    @property
+    def count(self):
+        return len(self._utenti)
+
     def users(self):
         async def gen():
             for u in self._utenti:
@@ -72,6 +77,20 @@ class FakeMessage:
         self.reactions = []
         self.threads = []
         self.jump_url = f"https://discord.com/channels/{canale.guild_id}/{canale.id}/{self.id}"
+        self.author = getattr(canale, "bot_user", None)
+        self.created_at = datetime.now(timezone.utc)
+        self.type = discord.MessageType.default
+        self.blocca_risposta = False
+        self.risposte = []
+
+    async def reply(self, content=None, embed=None, mention_author=None, allowed_mentions=None, **kw):
+        if self.blocca_risposta:
+            raise non_trovato()
+        nuovo = await self.channel.send(content=content, embed=embed, allowed_mentions=allowed_mentions)
+        nuovo.in_risposta_a = self
+        nuovo.mention_author = mention_author
+        self.risposte.append(nuovo)
+        return nuovo
 
     async def add_reaction(self, emoji):
         if self.channel.blocca_reazioni:
@@ -143,6 +162,15 @@ class FakeChannel:
 
     def get_partial_message(self, id):
         return _Parziale(self, id)
+
+    def history(self, limit=100, **kw):
+        """I messaggi dal più nuovo al più vecchio, come fa Discord."""
+
+        async def gen():
+            for m in sorted(self.messages.values(), key=lambda m: m.created_at, reverse=True)[:limit]:
+                yield m
+
+        return gen()
 
 
 class FakeTag:
@@ -269,8 +297,9 @@ class FakeInteraction:
 
 
 class FakeBot:
-    def __init__(self, db, canali=()):
+    def __init__(self, db, canali=(), guilds=()):
         self.db = db
+        self.guilds = list(guilds)
         self.viste = []
         self._canali = {c.id: c for c in canali}
 

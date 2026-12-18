@@ -34,6 +34,7 @@ CANALI = {
     "cerco-strumentista": "cerco-strumentista",
     "mix-master": "richieste-mix-master",
     "social-post": "nuovi-post",
+    "beat-showcase": "beat-showcase",
 }
 
 # Canali facoltativi: se nel server non c'è un canale con uno di questi pezzi nel nome,
@@ -55,6 +56,17 @@ TIPI_FEEDBACK = {
 
 # Comando /instagram (solo staff): le reazioni che il bot mette sotto l'annuncio di un nuovo post
 INSTAGRAM_REAZIONI = ("🔥", "❤️")
+
+# Beat della settimana: ogni domenica il bot guarda i beat postati nel canale "beat-showcase" (vedi CANALI)
+# e risponde al più apprezzato con un messaggio di complimenti. Il voto è una reazione dei membri.
+BEAT_SETTIMANA_GIORNO = 6  # 0 = lunedì ... 6 = domenica
+BEAT_SETTIMANA_ORA = 19  # ora italiana
+# Se il bot era spento all'ora giusta, può partire comunque fino a queste ore dopo (mai oltre la mezzanotte)
+BEAT_SETTIMANA_FINESTRA_ORE = 5
+BEAT_SETTIMANA_GIORNI = 7  # quanti giorni indietro guarda
+BEAT_SETTIMANA_VOTI_MINIMI = 2  # voti (di persone diverse dall'autore) per poter vincere
+BEAT_SETTIMANA_EMOJI = ("🔥", "❤️", "💯")  # le reazioni che contano come voto (una persona conta una volta sola)
+BEAT_SETTIMANA_MESSAGGI_MAX = 300  # al massimo quanti messaggi legge dal canale
 
 # Il canale dove i membri usano i comandi dei bot (se non esiste, il bot non lo nomina)
 CANALE_COMANDI = "comandi-bot"
